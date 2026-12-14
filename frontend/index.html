@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Tracker AI - Nhật Ký Chạy Bộ Thông Minh</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Thư viện vẽ biểu đồ Chart.js -->
+    <script src="chart.umd.min.js"></script>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+    <h1>🏃‍♂️ Running Tracker AI</h1>
+    <p>Theo dõi tiến độ luyện tập & Huấn luyện viên cá nhân Gemini</p>
+    <div id="user-bar" style="margin-top: 12px;">
+        <button onclick="connectStravaPopup()" style="background: #fc4c02; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem;">
+            🔗 Kết nối tài khoản Strava của bạn
+        </button>
+    </div>
+</header>
+
+
+        <!-- Thống kê tổng quan -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Tổng quãng đường</h3>
+                <p id="total-distance">0.0 km</p>
+            </div>
+            <div class="stat-card">
+                <h3>Số buổi chạy</h3>
+                <p id="total-runs">0 buổi</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pace trung bình</h3>
+                <p id="avg-pace">0.00 phút/km</p>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <!-- Cột trái: Form nhập buổi chạy & Biểu đồ -->
+            <div class="left-column">
+                <section class="card">
+                    <h2>➕ Ghi nhận buổi chạy mới</h2>
+                    <form id="run-form">
+                        <div class="form-group">
+                            <label>Ngày chạy:</label>
+                            <input type="date" id="run-date" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cự ly (km):</label>
+                                <input type="number" id="distance" step="0.01" min="0.1" placeholder="VD: 5.0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Thời gian (phút):</label>
+                                <input type="number" id="duration" step="0.1" min="1" placeholder="VD: 30" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú cảm giác:</label>
+                            <input type="text" id="notes" placeholder="VD: Chạy buổi sáng, thở đều, hơi mỏi chân...">
+                        </div>
+                        <button type="submit" class="btn-primary">Lưu buổi chạy</button>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h2>📊 Biểu đồ cự ly gần đây</h2>
+                    <canvas id="distanceChart"></canvas>
+                </section>
+            </div>
+
+            <!-- Cột phải: AI Coach & Lịch sử -->
+            <div class="right-column">
+                <section class="card ai-card">
+                    <div class="ai-header">
+                        <h2>🤖 Trợ lý AI Coach</h2>
+                        <button id="btn-ask-ai" class="btn-ai">✨ Phân tích & Gợi ý</button>
+                    </div>
+                    <div id="ai-response" class="ai-box">
+                        Bấm nút <b>"Phân tích & Gợi ý"</b> để AI đánh giá tốc độ và lên giáo án buổi tập tiếp theo dựa trên lịch sử của bạn!
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>📋 Lịch sử luyện tập</h2>
+                    <button id="btn-sync-strava" style="background: #fc4c02; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+        🔄 Đồng bộ Strava
+    </button>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Cự ly</th>
+                                    <th>Thời gian</th>
+                                    <th>Pace</th>
+                                    <th>Ghi chú</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="runs-list">
+                                <!-- Dữ liệu sẽ được JS tự động chèn vào đây -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
